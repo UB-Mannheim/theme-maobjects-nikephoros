@@ -356,10 +356,10 @@ ul {
         // Remove underline from tag links:
         a {
             border-bottom: none;
+        }
 
-            &:hover {
-                border-bottom: 0.1875rem solid $uni-blau-hell;
-            }
+        &:hover {
+            background: $lighter-gray;
         }
     }
 
