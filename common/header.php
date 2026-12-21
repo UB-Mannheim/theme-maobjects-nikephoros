@@ -77,7 +77,7 @@
                                 aria-expanded="false"></button>
                         <?php else: ?>
                             <search>
-                                <form id="search-form" class="advanced-search-form" action="items/browse" aria-label="Search">
+                                <form id="search-form" class="advanced-search-form" action="<?php echo html_escape(url('items/browse')); ?>" aria-label="Search">
                                     <input id="query" class="advanced-search-form input" name="search" type="search" placeholder="Search Items">
                                     <button id="submit_search" class="advanced-search-form button" name="submit-search" type="submit">Search</button>
                                 </form>

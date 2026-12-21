@@ -66,7 +66,7 @@ These options apply to the header of the theme, including the quick search bar i
 | Alt Text for Header Image | Alternative text for the header image to improve accessibility and screen-reader support. |
 | Show Header Image On Homepage | Shows the header image on the homepage as well as on other pages. |
 | Use Advanced Site-wide Search | Enables Omeka’s advanced search form so users can search across record types and choose boolean operators. |
-| Replace quick search bar with link to items/search | Routes queries from the quick search bar to the `/items/search` page instead of using the basic search. |
+| Replace quick search bar with link to items/search | Searches items directly and displays results on the item browse page, including when submitted from nested pages. |
 | Do not provide quick search bar | Completely hides the quick search bar from the header. |
 | Show Top Navigation Child Pages | Shows child pages as dropdowns under the top navigation items; when unchecked, only top-level pages are shown. |
 

@@ -11,6 +11,8 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
+- Fixed the alternative quick-search action on nested pages and in subdirectory
+  installations by generating its URL through Omeka.
 - Made the back-to-top control a labelled keyboard-accessible button, added focus
   rings to scroll and consent controls, and removed browser zoom restrictions.
 - Replaced the legacy tracker initialization with consent controls for the Matomo
