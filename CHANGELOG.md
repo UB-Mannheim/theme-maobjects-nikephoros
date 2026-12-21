@@ -11,7 +11,10 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
--
+- Replaced the legacy tracker initialization with consent controls for the Matomo
+  plugin's `matomo_require_consent` integration. Acceptance and rejection are
+  scoped to each site, withdrawal takes effect immediately, and controls remain
+  available in the footer. Requires the companion Matomo plugin update.
 
 ## v3.1
 - Mainly styling updates ([a22c281](https://github.com/UB-Mannheim/theme-maobjects/commit/a22c281dac3d5351596b17e1612d0fd383213087), [fdc1cf0](https://github.com/UB-Mannheim/theme-maobjects/commit/fdc1cf012d1f14f815c00f0a099352a3342f9306), [775adae](https://github.com/UB-Mannheim/theme-maobjects/commit/775adae9c0773507a56240cf9e1ea8723a152201)).

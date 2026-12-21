@@ -24,6 +24,9 @@ It is used by the [Mannheim University Library](https://www.bib.uni-mannheim.de)
 
 Current Changelog and release notes can be found in the [CHANGELOG.md](CHANGELOG.md) file.
 
+See [tracking consent](docs/options-footer.md#tracking-consent) for the Matomo
+integration and visitor controls. Deploy the companion Matomo update with this theme.
+
 ## Theme settings
 
 This theme offers extensive customization options through the Omeka admin interface. The listings are grouped in the same way as in the Appearance → Configure Theme screen.

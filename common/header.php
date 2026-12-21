@@ -35,7 +35,7 @@
     <!-- JavaScripts -->
     <?php
     queue_js_file(array('globals'));
-    queue_js_file(array('centerrow', 'jquery-accessibleMegaMenu', 'uma-app', 'maobjects'), 'js');
+    queue_js_file(array('centerrow', 'jquery-accessibleMegaMenu', 'uma-app', 'maobjects', 'tracking-consent'), 'js');
     echo head_js();
     ?>
 </head>
