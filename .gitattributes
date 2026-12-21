@@ -1,2 +1,9 @@
 # Set default behavior to automatically normalize line endings (if core.autocrlf isnt set):
 * text=auto
+
+# Release notes, roadmap, and agents are not needed in the exported archive:
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/AGENTS.md export-ignore
+/roadmap.md export-ignore
+/RELEASE-NOTES.md export-ignore
