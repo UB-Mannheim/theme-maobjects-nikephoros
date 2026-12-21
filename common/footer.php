@@ -125,7 +125,7 @@ if ($footerUsesGradient) { $footerClasses .= ' uma-footer-gradient'; }
   <?php fire_plugin_hook('public_footer', array('view' => $this)); ?>
 </footer>
 
-<div id="scroll-to-top"></div>
+<button id="scroll-to-top" type="button" aria-label="<?php echo html_escape(__('Back to top')); ?>"></button>
 <div class="cookie-notice hide" role="region" aria-label="<?php echo html_escape(__('Usage analytics')); ?>">
   <div class="cookie-notice-msg">
     <?php echo __('Allow usage analytics? Your choice is saved for one year and can be changed below.'); ?>

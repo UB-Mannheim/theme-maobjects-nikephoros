@@ -36,7 +36,9 @@
     $(function () {
         // Smooth-scroll back to the top when the floating button is used.
         $('#scroll-to-top').on('click', function () {
-            $('html, body').animate({scrollTop: 0}, 400);
+            $('html, body').animate({scrollTop: 0}, 400).promise().done(function () {
+                $('#skipnav').trigger('focus');
+            });
             return false;
         });
 

@@ -11,6 +11,8 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
+- Made the back-to-top control a labelled keyboard-accessible button, added focus
+  rings to scroll and consent controls, and removed browser zoom restrictions.
 - Replaced the legacy tracker initialization with consent controls for the Matomo
   plugin's `matomo_require_consent` integration. Acceptance and rejection are
   scoped to each site, withdrawal takes effect immediately, and controls remain

@@ -860,12 +860,17 @@ ul + h3 {
 /* Shell components */
 /* Scroll-to-top button */
 #scroll-to-top {
+  display: grid;
+  place-items: center;
+  visibility: hidden;
   position: fixed;
   background: #00325d;
   bottom: 2rem;
   right: -5rem;
   width: 3rem;
   height: 3rem;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   cursor: pointer;
   transition: all 0.4s;
@@ -877,7 +882,16 @@ ul + h3 {
   }
 }
 .enable-scroll-top-button #scroll-to-top {
+  visibility: visible;
   right: 2rem;
+}
+
+#scroll-to-top:focus-visible,
+.cookie-notice .cookie-button:focus-visible,
+.cookie-controls .cookie-button:focus-visible {
+  outline: 2px solid #00325d;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
 }
 
 @media print, screen and (max-width: 64.06125em) {
@@ -889,6 +903,10 @@ ul + h3 {
   background: #abb8ca;
 }
 
+.scroll-pos-footer #scroll-to-top:after {
+  border-color: #00325d transparent;
+}
+
 #scroll-to-top:after {
   content: "";
   display: block;
@@ -898,7 +916,7 @@ ul + h3 {
   border-top-width: 0;
   border-top-style: solid;
   border-color: white transparent;
-  margin: 18px auto 0;
+  margin: 0;
 }
 
 /* Footer shell and social icons */
