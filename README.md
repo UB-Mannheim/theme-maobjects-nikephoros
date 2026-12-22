@@ -31,6 +31,8 @@ integration and visitor controls. Deploy the companion Matomo update with this t
 
 This theme offers extensive customization options through the Omeka admin interface. The listings are grouped in the same way as in the Appearance → Configure Theme screen.
 
+As a little gimmic: Because the configuration form got very large, it uses collapsible categories with **Expand all** and **Collapse all** controls.
+
 ### [General][general]
 These options apply to various general aspects of the theme.
 
