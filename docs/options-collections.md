@@ -11,3 +11,7 @@ Comparison example:
 
 ### Option: Collection Browse Sort Control
 Choose whether the sort controls on collection browse pages are shown as a **Dropdown** or as **Classic links**.
+
+The dropdown reflects Omeka's active sort field and direction, including default
+sorting. Changing the field keeps the active direction; changing either control
+preserves active browse filters.

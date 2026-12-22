@@ -11,6 +11,8 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
+- Fixed item and collection browse dropdowns to reflect Omeka's effective sort
+  direction, including defaults supplied by controllers or plugins.
 - Fixed the alternative quick-search action on nested pages and in subdirectory
   installations by generating its URL through Omeka.
 - Made the back-to-top control a labelled keyboard-accessible button, added focus

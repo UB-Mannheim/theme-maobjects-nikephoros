@@ -251,10 +251,14 @@ function maobjects_browse_sort_select(array $sortLinks, $selectId = 'browse-sort
         $selectedIndex = 0;
     }
 
-    $currentSortField = isset($_GET['sort_field']) && $_GET['sort_field'] !== ''
-        ? $_GET['sort_field']
-        : $options[$selectedIndex]['sort_field'];
-    $currentSortDir = isset($_GET['sort_dir']) && $_GET['sort_dir'] === 'd' ? 'd' : 'a';
+    // Use the effective request state, including controller/plugin defaults that
+    // are absent from $_GET, just as Omeka's browse_sort_links() does.
+    $request = Zend_Controller_Front::getInstance()->getRequest();
+    $currentSortField = $request->getParam(Omeka_Db_Table::SORT_PARAM);
+    if ($currentSortField === null || $currentSortField === '') {
+        $currentSortField = $options[$selectedIndex]['sort_field'];
+    }
+    $currentSortDir = $request->getParam(Omeka_Db_Table::SORT_DIR_PARAM) === 'd' ? 'd' : 'a';
     $currentFieldHref = $options[$selectedIndex]['href'];
 
     foreach ($options as $index => $option) {
@@ -266,6 +270,7 @@ function maobjects_browse_sort_select(array $sortLinks, $selectId = 'browse-sort
         }
 
         if ($option['sort_field'] === $currentSortField) {
+            $selectedIndex = $index;
             $currentFieldHref = $options[$index]['href'];
         }
     }
