@@ -1,0 +1,72 @@
+// Admin-only overrides; reuse Omeka's form resets and sr-only utility.
+.maobjects-configuration {
+    .maobjects-config-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin: 1rem 0;
+
+        button {
+            margin: 0;
+        }
+    }
+
+    .maobjects-config-section {
+        clear: both;
+        margin-bottom: .75rem;
+        border: 1px solid #d6d6d6;
+        border-radius: 3px;
+        background: #fff;
+
+        > summary {
+            padding: .8rem 1rem;
+            background: #f3f5f7;
+            color: #232e58;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+
+            &:focus-visible {
+                outline: 2px solid #232e58;
+                outline-offset: -2px;
+            }
+        }
+
+        > fieldset {
+            padding: 1rem;
+        }
+
+        .field {
+            margin: 0 0 1rem;
+
+            @media screen and (min-width: 960px) {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+                gap: 1rem;
+            }
+
+            > .columns {
+                box-sizing: border-box;
+                float: none;
+                width: 100%;
+                margin: 0;
+            }
+        }
+
+        .inputs {
+            input[type="text"], select, textarea {
+                box-sizing: border-box;
+                width: 100%;
+            }
+
+            input[type="file"] {
+                max-width: 100%;
+            }
+        }
+
+        .theme-file img {
+            max-height: 120px;
+            margin-top: .5rem;
+        }
+    }
+}

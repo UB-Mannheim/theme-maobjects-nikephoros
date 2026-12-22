@@ -44,8 +44,15 @@
         var $tagFilterStatus = $('#tags-page-search-status');
         var $tagItems = $('.tags .hTagcloud li');
 
-        if ($tagFilterInput.length && $tagItems.length) {
+        if ($tagFilterInput.length && $tagFilterStatus.length) {
             var totalTagCount = $tagItems.length;
+            var tagMessages = $tagFilterStatus.data('messages');
+
+            function formatStatus(message, values) {
+                return message.replace(/%([1-3])\$s/g, function (match, index) {
+                    return values[index - 1];
+                });
+            }
 
             function normalizeText(value) {
                 return $.trim(String(value || '').toLowerCase());
@@ -68,11 +75,11 @@
                 });
 
                 if (query === '') {
-                    $tagFilterStatus.text('Showing all ' + totalTagCount + ' tags.');
+                    $tagFilterStatus.text(tagMessages.all);
                 } else if (visibleCount === 0) {
-                    $tagFilterStatus.text('No tags match "' + query + '".');
+                    $tagFilterStatus.text(formatStatus(tagMessages.none, [query]));
                 } else {
-                    $tagFilterStatus.text('Showing ' + visibleCount + ' of ' + totalTagCount + ' tags for "' + query + '".');
+                    $tagFilterStatus.text(formatStatus(tagMessages.matches[tagMessages.counts[visibleCount]], [visibleCount, totalTagCount, query]));
                 }
             }
 

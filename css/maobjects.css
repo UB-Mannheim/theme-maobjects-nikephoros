@@ -416,18 +416,37 @@ textarea {
     border-top: none;
   }
 
-  .pagination-nav ul.pagination li.page-input form label {
+  .pagination-nav ul.pagination {
     display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
-  .pagination-nav ul.pagination li.page-input form label input[type=text] {
-    margin-left: 7px;
-    margin-right: 7px;
+  .pagination-nav ul.pagination::before, .pagination-nav ul.pagination::after {
+    content: none;
+  }
+  .pagination-nav ul.pagination li {
+    display: block;
+    margin: 0;
+  }
+  .pagination-nav ul.pagination .page-input form,
+.pagination-nav ul.pagination .page-input label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .pagination-nav ul.pagination .page-input input[type=text] {
+    margin: 0;
     font-size: 16px;
-    height: auto;
     line-height: normal;
-    position: relative;
-    top: -4px;
     width: 50px;
+  }
+  .pagination-nav ul.pagination input[type=text],
+.pagination-nav ul.pagination .pagination_previous a,
+.pagination-nav ul.pagination .pagination_next a {
+    box-sizing: border-box;
+    height: 2.25rem;
   }
 
   a.cover,
@@ -460,11 +479,6 @@ li.pagination_next a,
   .pagination {
     /* Uni-Button simulieren */
   }
-  .pagination li.pagination_previous,
-.pagination li.pagination_next {
-    position: relative;
-    top: -3px;
-  }
   .pagination li.pagination_previous a,
 .pagination li.pagination_next a {
     border: 0.1875rem solid #00325d;
@@ -485,6 +499,8 @@ li.pagination_next a,
 
   button,
 .button,
+.cookie-notice .cookie-button,
+.cookie-controls .cookie-button,
 input[type=button],
 input[type=submit],
 input[type=reset] {
@@ -497,6 +513,10 @@ input[type=reset] {
   button:hover, button:focus-visible,
 .button:hover,
 .button:focus-visible,
+.cookie-notice .cookie-button:hover,
+.cookie-notice .cookie-button:focus-visible,
+.cookie-controls .cookie-button:hover,
+.cookie-controls .cookie-button:focus-visible,
 input[type=button]:hover,
 input[type=button]:focus-visible,
 input[type=submit]:hover,
@@ -561,6 +581,8 @@ input[type=reset]:focus-visible {
     margin-right: auto;
     text-align: center;
   }
+
+  /* Banner overrides; keep the upstream screen and mobile rules unchanged. */
 
   /*** Page specific styles ***/
   /* Item browse page */
@@ -646,6 +668,18 @@ body {
   #site-title.uma-header-left {
     padding-top: 12px;
     padding-bottom: 12px;
+  }
+}
+@media screen {
+  #header-image {
+    display: block;
+    width: 100%;
+    order: 0;
+  }
+  #header-image img {
+    display: block;
+    height: auto;
+    object-fit: cover;
   }
 }
 @media screen {
@@ -754,8 +788,8 @@ body {
   .tags .hTagcloud li a {
     border-bottom: none;
   }
-  .tags .hTagcloud li a:hover {
-    border-bottom: 0.1875rem solid #abb8ca;
+  .tags .hTagcloud li:hover {
+    background: #eff1f5;
   }
   .tags .hTagcloud li[hidden] {
     display: none;
@@ -798,7 +832,7 @@ body {
     right: 0;
   }
   header nav .navigation > li.nav-item > div .parent {
-    display: none;
+    display: inline-block;
   }
   header nav .navigation > li.nav-item > div a {
     color: white;
@@ -869,12 +903,14 @@ body {
 }
 @media screen {
   #search-container {
+    pointer-events: none;
     width: 25rem;
     max-width: calc(100vw - 2rem);
     min-height: 3.5rem;
     right: 15px;
   }
   #search-container #search-form {
+    pointer-events: auto;
     position: absolute;
     top: 0;
     right: 0;
@@ -918,6 +954,7 @@ body {
     color: #00325d;
   }
   #search-container #search-form.closed {
+    pointer-events: none;
     width: 0;
     min-height: 0;
     padding: 0;
@@ -996,6 +1033,7 @@ body {
     background: white;
   }
   #search-container button.search-toggle {
+    pointer-events: auto;
     border: 0.1875rem solid #00325d;
     color: white;
     background: #00325d;
@@ -1386,6 +1424,11 @@ body footer.uma-footer .social-icons {
     display: inline-block;
   }
 }
+@media screen {
+  body.collections.browse #sort-links {
+    margin-bottom: 0.75rem;
+  }
+}
 @media screen and (max-width: 40em) {
   #sort-links {
     display: inline-flex;
@@ -1406,9 +1449,25 @@ body footer.uma-footer .social-icons {
     border: 2px solid #00325d;
     border-radius: 0.5rem;
   }
+  .facets-layout-horizontal #facets-body > form {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .facets-layout-horizontal #facets-body > form > .facets-container-horizontal {
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
   .facets-layout-horizontal button#facets-title {
     color: unset;
     width: unset;
+    border: 0.1875rem solid transparent;
+  }
+  .facets-layout-horizontal button#facets-title:hover, .facets-layout-horizontal button#facets-title:focus-visible {
+    border-color: #abb8ca;
   }
 }
 @media screen {

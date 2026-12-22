@@ -1,0 +1,58 @@
+.maobjects-configuration .maobjects-config-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.maobjects-configuration .maobjects-config-controls button {
+  margin: 0;
+}
+.maobjects-configuration .maobjects-config-section {
+  clear: both;
+  margin-bottom: 0.75rem;
+  border: 1px solid #d6d6d6;
+  border-radius: 3px;
+  background: #fff;
+}
+.maobjects-configuration .maobjects-config-section > summary {
+  padding: 0.8rem 1rem;
+  background: #f3f5f7;
+  color: #232e58;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+.maobjects-configuration .maobjects-config-section > summary:focus-visible {
+  outline: 2px solid #232e58;
+  outline-offset: -2px;
+}
+.maobjects-configuration .maobjects-config-section > fieldset {
+  padding: 1rem;
+}
+.maobjects-configuration .maobjects-config-section .field {
+  margin: 0 0 1rem;
+}
+@media screen and (min-width: 960px) {
+  .maobjects-configuration .maobjects-config-section .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem;
+  }
+}
+.maobjects-configuration .maobjects-config-section .field > .columns {
+  box-sizing: border-box;
+  float: none;
+  width: 100%;
+  margin: 0;
+}
+.maobjects-configuration .maobjects-config-section .inputs input[type=text], .maobjects-configuration .maobjects-config-section .inputs select, .maobjects-configuration .maobjects-config-section .inputs textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
+.maobjects-configuration .maobjects-config-section .inputs input[type=file] {
+  max-width: 100%;
+}
+.maobjects-configuration .maobjects-config-section .theme-file img {
+  max-height: 120px;
+  margin-top: 0.5rem;
+}

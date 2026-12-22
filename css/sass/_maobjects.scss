@@ -56,20 +56,46 @@ a:focus {
     border-top: none;
 }
 
-.pagination-nav ul.pagination li.page-input {
-    form label {
-        display: inline-flex;
+.pagination-nav ul.pagination {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
 
+    &::before,
+    &::after {
+        content: none;
+    }
+
+    li {
+        display: block;
+        margin: 0;
+    }
+
+    // Align the page label, input, total, and links without relative offsets.
+    .page-input form,
+    .page-input label {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        margin: 0;
+    }
+
+    .page-input {
         input[type=text] {
-            margin-left: 7px;
-            margin-right: 7px;
+            margin: 0;
             font-size: 16px;
-            height: auto;
             line-height: normal;
-            position: relative;
-            top: -4px;
             width: 50px;
         }
+    }
+
+    // Keep the field and navigation links at the same outer height.
+    input[type=text],
+    .pagination_previous a,
+    .pagination_next a {
+        box-sizing: border-box;
+        height: 2.25rem;
     }
 }
 
@@ -108,9 +134,6 @@ header nav .navigation {
     /* Uni-Button simulieren */
     li.pagination_previous,
     li.pagination_next {
-        position: relative;
-        top: -3px;
-
         a {
             @include maobjects_button;
         }
@@ -123,6 +146,8 @@ a:hover {
 
 button,
 .button,
+.cookie-notice .cookie-button,
+.cookie-controls .cookie-button,
 input[type=button],
 input[type=submit],
 input[type=reset] {
@@ -214,6 +239,21 @@ body {
 #site-title.uma-header-left {
     padding-top: 12px;
     padding-bottom: 12px;
+}
+
+/* Banner overrides; keep the upstream screen and mobile rules unchanged. */
+#header-image {
+    display: block;
+    width: 100%;
+    // Keep the banner above the content in the page's flex layout on mobile.
+    order: 0;
+
+    img {
+        display: block;
+        height: auto;
+        // A height limit crops the image without distorting its proportions.
+        object-fit: cover;
+    }
 }
 
 // Indent lists:
@@ -354,10 +394,10 @@ ul {
         // Remove underline from tag links:
         a {
             border-bottom: none;
+        }
 
-            &:hover {
-                border-bottom: 0.1875rem solid $uni-blau-hell;
-            }
+        &:hover {
+            background: $lighter-gray;
         }
     }
 
@@ -425,7 +465,8 @@ header nav .navigation {
                 right: 0;
 
                 .parent {
-                    display: none;
+                    // Keep the parent destination reachable inside its dropdown.
+                    display: inline-block;
                 }
 
                 a {
@@ -515,12 +556,15 @@ header nav .navigation {
 
 /* Header search form */
 #search-container {
+    // Let navigation beneath the empty search container receive pointer events.
+    pointer-events: none;
     width: 25rem;
     max-width: calc(100vw - 2rem);
     min-height: 3.5rem;
     right: 15px;
 
     #search-form {
+        pointer-events: auto;
         position: absolute;
         top: 0;
         right: 0;
@@ -568,6 +612,8 @@ header nav .navigation {
         }
 
         &.closed {
+            // The collapsed form must not intercept taps on navigation below it.
+            pointer-events: none;
             width: 0;
             min-height: 0;
             padding: 0;
@@ -653,6 +699,7 @@ header nav .navigation {
         }
 
         &.search-toggle {
+            pointer-events: auto;
             @include maobjects_button;
             position: absolute;
             top: 0.425rem;
@@ -1113,6 +1160,10 @@ body footer.uma-footer {
     }
 }
 
+body.collections.browse #sort-links {
+    margin-bottom: .75rem;
+}
+
 @media screen and (max-width: 40em) {
     #sort-links {
         display: inline-flex;
@@ -1134,11 +1185,33 @@ body footer.uma-footer {
     #facets-body {
         border: 2px solid $uni-blau;
         border-radius: .5rem;
+
+        // Keep a few facets together and wrap larger sets into consistent columns.
+        > form {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+            gap: 1.5rem;
+            align-items: start;
+
+            > .facets-container-horizontal {
+                min-width: 0;
+                max-width: none;
+                margin: 0;
+                overflow-wrap: anywhere;
+            }
+        }
     }
 
     button#facets-title {
         color: unset;
         width: unset;
+        // Reserve the hover border so the toggle does not resize or shift content.
+        border: 0.1875rem solid transparent;
+
+        &:hover,
+        &:focus-visible {
+            border-color: $uni-blau-hell;
+        }
     }
 }
 

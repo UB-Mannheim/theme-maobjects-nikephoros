@@ -9,7 +9,11 @@ echo head(array('title'=>$pageTitle,'bodyclass' => 'items browse'));
     <?php echo custom_public_nav_items(); ?>
 </nav>
 
-<?php echo item_search_filters(); ?>
+<?php
+// Reuse the displayed filters, including those supplied by plugins.
+$itemSearchFilters = item_search_filters();
+echo $itemSearchFilters;
+?>
 
 <?php echo pagination_links(); ?>
 
@@ -32,6 +36,22 @@ $sortStyle = get_theme_option('browse_item_sort_style');
 <?php endif; ?>
 
 <?php echo maobjects_public_facets_if_available(array('items'=>$items, 'view' => $this)); ?>
+
+<?php // No results message: ?>
+<?php if ($total_results == 0): ?>
+<div class="no-results">
+    <p><?php echo $itemSearchFilters
+        ? __('No items match your search or filters.')
+        : __('There are currently no items to display.'); ?></p>
+    <?php if ($itemSearchFilters): ?>
+    <p>
+        <?php echo link_to_items_browse(__('Browse all items')); ?>
+        &middot;
+        <?php echo link_to_item_search(__('Revise your search')); ?>
+    </p>
+    <?php endif; ?>
+</div>
+<?php endif; ?>
 
 <div class="records">
     <?php foreach (loop('items') as $item): ?>
@@ -58,6 +78,8 @@ $sortStyle = get_theme_option('browse_item_sort_style');
                         <?php endif; ?>
                     </span>
                 </div>
+                <?php // Keep plugin-provided item content available in both browse layouts. ?>
+                <?php fire_plugin_hook('public_items_browse_each', array('view' => $this, 'item' => $item)); ?>
             </div>
         <?php else: ?>
             <div class="item hentry" >

@@ -3,6 +3,7 @@
 Shows some examples of appearance options that can be configured in the Omeka theme. For all options, take a look at the [themes README](../README.md) file.
 
 ## General Settings
+
 ### Example: Hide 'breadcrumbs'
 Comparison example:
 

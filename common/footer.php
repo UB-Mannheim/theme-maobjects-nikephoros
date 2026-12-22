@@ -125,20 +125,23 @@ if ($footerUsesGradient) { $footerClasses .= ' uma-footer-gradient'; }
   <?php fire_plugin_hook('public_footer', array('view' => $this)); ?>
 </footer>
 
-<div id="scroll-to-top"></div>
-<div class="cookie-notice">
-  <div class="cookie-notice-msg">Um unsere Webseite für Sie optimal zu gestalten und fortlaufend verbessern zu können, verwenden wir Cookies und speichern anonyme Nutzungsdaten. Weitere Informationen erhalten Sie in unserer <a href="https://www.uni-mannheim.de/datenschutzerklaerung/" target="_blank">Datenschutzerklärung</a>.</div>
-  <div class="cookie-accept cookie-button button">Erlauben</div>
-  <div class="cookie-reject cookie-button button">Ablehnen</div>
+<button id="scroll-to-top" type="button" aria-label="<?php echo html_escape(__('Back to top')); ?>"></button>
+<div class="cookie-notice hide" role="region" aria-label="<?php echo html_escape(__('Usage analytics')); ?>">
+  <div class="cookie-notice-msg">
+    <?php echo __('Allow usage analytics? Your choice is saved for one year and can be changed below.'); ?>
+    <a href="https://www.uni-mannheim.de/datenschutzerklaerung/" target="_blank" rel="noopener noreferrer"><?php echo __('Privacy policy'); ?></a>
+  </div>
+  <button type="button" class="cookie-accept cookie-button button"><?php echo __('Allow tracking'); ?></button>
+  <button type="button" class="cookie-reject cookie-button button"><?php echo __('Reject tracking'); ?></button>
 </div>
-<div class="cookie-controls hide">
+<div class="cookie-controls hide" data-path="<?php echo html_escape(parse_url(url('/'), PHP_URL_PATH)); ?>">
   <div class="cookie-status cookie-status-accepted">
-    <p>Tracking ist derzeit zugelassen.</p>
-    <div class="cookie-reject cookie-button button">Tracking nicht erlauben</div>
+    <p><?php echo __('Usage analytics are currently allowed.'); ?></p>
+    <button type="button" class="cookie-reject cookie-button button"><?php echo __('Withdraw tracking consent'); ?></button>
   </div>
   <div class="cookie-status cookie-status-rejected">
-    <p>Tracking ist derzeit nicht zugelassen.</p>
-    <div class="cookie-accept cookie-button button">Tracking erlauben</div>
+    <p><?php echo __('Usage analytics are currently not allowed.'); ?></p>
+    <button type="button" class="cookie-accept cookie-button button"><?php echo __('Allow tracking'); ?></button>
   </div>
 </div>
 <script type="text/javascript">

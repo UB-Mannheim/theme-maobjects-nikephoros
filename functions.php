@@ -74,6 +74,35 @@ function maobjects_theme_upload_url($optionName) {
 }
 
 /**
+ * Return a trimmed metadata link destination, or an empty string if unsupported.
+ * Accept relative references and common web, download, email, and phone schemes.
+ * The caller must pass raw text and escape the returned URL for HTML output.
+ */
+function maobjects_metadata_link_url($value) {
+    $href = trim((string) $value);
+    // Browsers can normalize control characters and backslashes in URL schemes.
+    if ($href === '' || preg_match('/[\x00-\x20\x7f<>\\\\]/', $href)) {
+        return '';
+    }
+
+    $parts = parse_url($href);
+    if ($parts === false) {
+        return '';
+    }
+    $scheme = isset($parts['scheme']) ? strtolower($parts['scheme']) : '';
+    if ($scheme === '') {
+        return $href;
+    }
+    if (in_array($scheme, array('http', 'https', 'ftp'), true)) {
+        return !empty($parts['host']) ? $href : '';
+    }
+    if (in_array($scheme, array('mailto', 'tel'), true)) {
+        return !empty($parts['path']) ? $href : '';
+    }
+    return '';
+}
+
+/**
  * Render Omeka browse sort links as select dropdowns.
  *
  * The helper reuses browse_sort_links() as its source for sort fields, then
@@ -251,10 +280,14 @@ function maobjects_browse_sort_select(array $sortLinks, $selectId = 'browse-sort
         $selectedIndex = 0;
     }
 
-    $currentSortField = isset($_GET['sort_field']) && $_GET['sort_field'] !== ''
-        ? $_GET['sort_field']
-        : $options[$selectedIndex]['sort_field'];
-    $currentSortDir = isset($_GET['sort_dir']) && $_GET['sort_dir'] === 'd' ? 'd' : 'a';
+    // Use the effective request state, including controller/plugin defaults that
+    // are absent from $_GET, just as Omeka's browse_sort_links() does.
+    $request = Zend_Controller_Front::getInstance()->getRequest();
+    $currentSortField = $request->getParam(Omeka_Db_Table::SORT_PARAM);
+    if ($currentSortField === null || $currentSortField === '') {
+        $currentSortField = $options[$selectedIndex]['sort_field'];
+    }
+    $currentSortDir = $request->getParam(Omeka_Db_Table::SORT_DIR_PARAM) === 'd' ? 'd' : 'a';
     $currentFieldHref = $options[$selectedIndex]['href'];
 
     foreach ($options as $index => $option) {
@@ -266,6 +299,7 @@ function maobjects_browse_sort_select(array $sortLinks, $selectId = 'browse-sort
         }
 
         if ($option['sort_field'] === $currentSortField) {
+            $selectedIndex = $index;
             $currentFieldHref = $options[$index]['href'];
         }
     }

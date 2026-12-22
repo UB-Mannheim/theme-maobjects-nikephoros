@@ -35,3 +35,17 @@ The footer block link fields and the legal-links field use the same input format
 
 #### Footer optional html text
 `Footer Text` renders an optional full-width HTML/text block below the three info columns. If the field is empty, no extra row or spacing is rendered.
+
+## Tracking consent
+
+Deploy the theme with the Matomo plugin update that supports
+`matomo_require_consent`. The plugin owns tracking and suppresses its
+no-JavaScript beacon while consent is required.
+
+Visitors can allow or reject analytics, then change their choice using the
+controls at the bottom of the page. A preference cookie remembers the choice for
+one year, scoped to the site and tracker. Old shared consent cookies are ignored.
+Matomo's cookie-disabling and DoNotTrack settings still apply after acceptance.
+With Matomo absent or unsupported, the controls stay hidden; older plugins must
+be upgraded before relying on these controls. The optional
+`.insert-cookie-controls` placeholder still works.

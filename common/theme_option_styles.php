@@ -1,12 +1,26 @@
 <?php
-    ($bodyBgColor = get_theme_option('body_bg_color')) || ($buttonBgColor = "#FFFFFF");
-    ($borderColor = get_theme_option('border_color')) || ($buttonBgColor = "#DEDEDE");
+    $bodyBgColor = get_theme_option('body_bg_color') ?: '#FFFFFF';
+    $borderColor = get_theme_option('border_color') ?: '#DEDEDE';
     ($linkColor = get_theme_option('link_color')) || ($linkColor = "#C72E2E");
-    ($headerImageHeight = get_theme_option('header_image_height')) || ($headerImageHeight = "auto");
-    $headerImageHeightMobile = get_theme_option('header_image_height_mobile');
-    $headerEverywhere = get_theme_option('header_everywhere');
+    // Only emit non-negative CSS lengths; empty/invalid mobile values inherit
+    // the desktop limit. Treat the previously supported "auto" as no limit.
+    $normalizeHeaderImageHeight = function ($value) {
+        $value = strtolower(trim((string) $value));
+        if ($value === 'none' || $value === 'auto') {
+            return 'none';
+        }
+        return preg_match('/\A(?:0|(?:\d+(?:\.\d+)?|\.\d+)(?:px|em|rem|ex|ch|cm|mm|in|pt|pc|[sld]?vh|[sld]?vw|vmin|vmax))\z/', $value)
+            ? $value : null;
+    };
+    $headerImageHeight = $normalizeHeaderImageHeight(get_theme_option('header_image_height'));
+    if ($headerImageHeight === null) {
+        $headerImageHeight = 'none';
+    }
+    $headerImageHeightMobile = $normalizeHeaderImageHeight(get_theme_option('header_image_height_mobile'));
+    $headerImagePositions = array('center' => 'center', 'flex_start' => 'top', 'flex_end' => 'bottom');
     $headerImagePosition = get_theme_option('header_image_position');
-    $headerImagePosition = str_replace('_', '-', $headerImagePosition);
+    $headerImagePosition = isset($headerImagePositions[$headerImagePosition])
+        ? $headerImagePositions[$headerImagePosition] : 'center';
     $backgroundImageUrl = get_theme_option('background_image');
     $backgroundImagePosition = get_theme_option('background_image_position');
     $backgroundImageRepeat = get_theme_option('background_image_repeat');
@@ -84,21 +98,15 @@
         color: <?php echo $linkColor; ?>;
     }
 
-    <?php if ($headerEverywhere !== '1') : ?>
-    #home #header-image {
-        display: none;
-    }
-    <?php endif; ?>
-
-    #header-image {
-        height: <?php echo $headerImageHeight; ?>;
-        align-items: <?php echo $headerImagePosition; ?>;
+    #header-image img {
+        max-height: <?php echo $headerImageHeight; ?>;
+        object-position: center <?php echo $headerImagePosition; ?>;
     }
 
-    <?php if ($headerImageHeightMobile !== '') : ?>
+    <?php if ($headerImageHeightMobile !== null) : ?>
     @media screen and (max-width:640px) {
-        #header-image {
-            height: <?php echo $headerImageHeightMobile; ?>;
+        #header-image img {
+            max-height: <?php echo $headerImageHeightMobile; ?>;
         }
     }
     <?php endif; ?>
@@ -227,9 +235,9 @@
     }
     <?php endif; ?>
 
-    /* Hide Item Metadata Title */
+    /* Scope the item option so it cannot hide collection metadata titles. */
     <?php if ($hide_item_metadata_title == '1') : ?>
-    #dublin-core-title {
+    .items.show #dublin-core-title {
         display: none;
     }
     <?php endif; ?>

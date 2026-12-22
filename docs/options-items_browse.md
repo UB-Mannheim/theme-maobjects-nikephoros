@@ -12,6 +12,10 @@ Comparison example:
 ### Option: Item Browse Sort Control
 Choose whether the sort controls on item browse pages are shown as a **Dropdown** or as **Classic links**.
 
+The dropdown reflects Omeka's active sort field and direction, including default
+sorting. Changing the field keeps the active direction; changing either control
+preserves active browse filters.
+
 ### Option: Hide Secondary Navigation
 Hides the secondary navigation on browse pages (Browse All, Browse Collections, Browse by Tag, etc.).
 Example of secondary navigation:

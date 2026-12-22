@@ -10,8 +10,35 @@ Version Strings to change before release:
 
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
-## New
--
+## v3.2 — 2026-12-22
+- Added translation support for search controls, tag-filter status messages with
+  locale-aware plural forms, and theme configuration buttons. Strings without a
+  catalog translation fall back to English.
+- Preserved the complete file list when showing primary media in lightGallery,
+  keeping unsupported primary files available in the Other Files links.
+- Added explanatory empty item results with links to clear active searches and
+  filters or revise the search, plus a separate unfiltered empty-browse message.
+- Validated metadata link destinations and escaped URL/Link display output,
+  primary-image links, and document titles while preserving existing entities.
+- Added collapsible theme configuration categories to compact the admin form.
+- Fixed smaller styling issues.
+- Restored the uploaded header banner, alternative text, maximum desktop/mobile
+  heights, crop positioning, and homepage visibility, including custom homepages.
+  Existing saved header-image settings are now applied.
+- Fixed the navigation child-page setting to honor unchecked values and keep
+  parent pages reachable when child menus are disabled or have no visible links.
+  Parent-page links are also visible within enabled dropdowns.
+  The collapsed header search form no longer intercepts submenu taps.
+- Fixed item and collection browse dropdowns to reflect Omeka's effective sort
+  direction, including defaults supplied by controllers or plugins.
+- Fixed the alternative quick-search action on nested pages and in subdirectory
+  installations by generating its URL through Omeka.
+- Made the back-to-top control a labelled keyboard-accessible button, added focus
+  rings to scroll and consent controls, and removed browser zoom restrictions.
+- Replaced the legacy tracker initialization with consent controls for the Matomo
+  plugin's `matomo_require_consent` integration. Acceptance and rejection are
+  scoped to each site, withdrawal takes effect immediately, and controls remain
+  available in the footer. Requires the companion Matomo plugin update.
 
 ## v3.1
 - Mainly styling updates ([a22c281](https://github.com/UB-Mannheim/theme-maobjects/commit/a22c281dac3d5351596b17e1612d0fd383213087), [fdc1cf0](https://github.com/UB-Mannheim/theme-maobjects/commit/fdc1cf012d1f14f815c00f0a099352a3342f9306), [775adae](https://github.com/UB-Mannheim/theme-maobjects/commit/775adae9c0773507a56240cf9e1ea8723a152201)).

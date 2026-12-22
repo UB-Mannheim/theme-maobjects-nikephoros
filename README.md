@@ -24,9 +24,14 @@ It is used by the [Mannheim University Library](https://www.bib.uni-mannheim.de)
 
 Current Changelog and release notes can be found in the [CHANGELOG.md](CHANGELOG.md) file.
 
+See [tracking consent](docs/options-footer.md#tracking-consent) for the Matomo
+integration and visitor controls. Deploy the companion Matomo update with this theme.
+
 ## Theme settings
 
 This theme offers extensive customization options through the Omeka admin interface. The listings are grouped in the same way as in the Appearance → Configure Theme screen.
+
+As a little gimmic: Because the configuration form got very large, it uses collapsible categories with **Expand all** and **Collapse all** controls.
 
 ### [General][general]
 These options apply to various general aspects of the theme.
@@ -57,18 +62,15 @@ These options apply to the header of the theme, including the quick search bar i
 | Logo Text | Optional text shown together with the logo (e.g. subtitle or project name). |
 | Logo Text Position | Controls whether the logo text is shown below or beside the logo. |
 | Header Image | Image displayed below the header bar (e.g. banner image). |
-| Header Image Height | Maximum height for the header image (CSS length value such as `300px`, `15rem`, etc.). |
-| Header Image Height For Mobile Devices | Maximum height for the header image on smaller screens. |
-| Header Image Position | Vertical alignment of the header image within its container (top, center or bottom). |
+| Header Image Height | Maximum height, such as `300px` or `15rem`; taller images are cropped without distortion. Leave blank for no limit. |
+| Header Image Height For Mobile Devices | Maximum height at widths up to 640px. Leave blank to use the desktop limit. |
+| Header Image Position | Part of a cropped image to keep visible (top, center or bottom). |
 | Alt Text for Header Image | Alternative text for the header image to improve accessibility and screen-reader support. |
-| Show Header Image On Homepage | Shows the header image on the homepage as well as on other pages. |
+| Show Header Image On Homepage | Shows the header image on the default or a custom homepage as well as on other pages; unchecked by default. |
 | Use Advanced Site-wide Search | Enables Omeka’s advanced search form so users can search across record types and choose boolean operators. |
-| Replace quick search bar with link to items/search | Routes queries from the quick search bar to the `/items/search` page instead of using the basic search. |
+| Replace quick search bar with link to items/search | Searches through AvantSearch's `/find` page using `keywords`, including when submitted from nested pages. |
 | Do not provide quick search bar | Completely hides the quick search bar from the header. |
-| Show Top Navigation Child Pages | Shows child pages as dropdowns under the top navigation items; when unchecked, only top-level pages are shown. |
-
-> [!NOTE]
-> In the current state of the theme, some header options have no effect anymore and will be reviewed in future updates.
+| Show Top Navigation Child Pages | Shows visible child pages as dropdowns under the top navigation items; when unchecked, top-level links lead directly to their pages. Parents without visible child links remain reachable. |
 
 ### [Footer][footer]
 These options apply to the footer of the theme.
@@ -104,7 +106,7 @@ These options apply to the items browse page (Browse All, Browse by Tag, Browse 
 |     Setting     |     Description     |
 |-----------------|---------------------|
 | Browse Item Page Style | Choose between **Grid** (thumbnail-focused) and **List** (metadata-focused) layout for item browse pages. |
-| Item Browse Sort Control | Choose between a **Dropdown** sort selector and the **Classic links** list on item browse pages. |
+| Item Browse Sort Control | Choose between a **Dropdown** sort selector and the **Classic links** list on item browse pages. The dropdown reflects Omeka's active sort direction, including defaults, and preserves browse filters. |
 | Hide Secondary Navigation | Hides the secondary navigation on browse pages (Browse All, Browse Collections, Browse by Tag, etc.). |
 | Show list of output formats | Shows links to available output formats on item browse and item show pages. |
 
@@ -115,8 +117,8 @@ These options apply to the item (show) page. This is the item detail view of one
 |-----------------|---------------------|
 | Layout | Selects the item page layout: vertical (media above/below metadata) or horizontal (media and metadata side by side, with media on left or right). |
 | Content Ratio | For horizontal layouts, percentage width of the primary (media) column; the metadata column uses the remaining width. |
-| Show only primary media | Shows only the primary media file on the item page and hides all other attached files. |
-| Link media to URL | Links media files to the URL set in the item metadata (only applies if "Show only primary media" is enabled and "Use lightgallery" is disabled). |
+| Show only primary media | Limits the media viewer to the first attached file. Unsupported files remain available under Other Files when Non-Image Media is enabled. |
+| Link media to URL | Links primary media to a supported URL set in the item metadata (only applies if "Show only primary media" is enabled and "Use lightgallery" is disabled). Unsupported destinations leave the image unlinked. |
 | Media Image Size | Selects the image size to use for media thumbnails on item pages. |
 | Media Image Max Height | Sets a maximum height for media thumbnails on item pages. |
 | Non-Image Media | When enabled, non-image files that cannot be shown in the media viewer are listed as downloadable links instead of being hidden. |
@@ -133,7 +135,7 @@ These options apply to the collection browse pages (overview of all collections)
 |     Setting     |     Description     |
 |-----------------|---------------------|
 | Browse Collection Page Style | Choose between **Grid** and **List** layout for the collection browse page. |
-| Collection Browse Sort Control | Choose between a **Dropdown** sort selector and the **Classic links** list on collection browse pages. |
+| Collection Browse Sort Control | Choose between a **Dropdown** sort selector and the **Classic links** list on collection browse pages. The dropdown reflects Omeka's active sort direction, including defaults, and preserves browse filters. |
 
 ### [Collection: Page][collections]
 These options apply to the collection show pages (overview of one collections, showing some items). This is the collection detail view of one specific collection.
