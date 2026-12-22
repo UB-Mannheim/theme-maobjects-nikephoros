@@ -798,7 +798,7 @@ body {
     right: 0;
   }
   header nav .navigation > li.nav-item > div .parent {
-    display: none;
+    display: inline-block;
   }
   header nav .navigation > li.nav-item > div a {
     color: white;
@@ -869,12 +869,14 @@ body {
 }
 @media screen {
   #search-container {
+    pointer-events: none;
     width: 25rem;
     max-width: calc(100vw - 2rem);
     min-height: 3.5rem;
     right: 15px;
   }
   #search-container #search-form {
+    pointer-events: auto;
     position: absolute;
     top: 0;
     right: 0;
@@ -918,6 +920,7 @@ body {
     color: #00325d;
   }
   #search-container #search-form.closed {
+    pointer-events: none;
     width: 0;
     min-height: 0;
     padding: 0;
@@ -996,6 +999,7 @@ body {
     background: white;
   }
   #search-container button.search-toggle {
+    pointer-events: auto;
     border: 0.1875rem solid #00325d;
     color: white;
     background: #00325d;

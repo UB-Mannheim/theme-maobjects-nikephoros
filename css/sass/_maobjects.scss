@@ -427,7 +427,8 @@ header nav .navigation {
                 right: 0;
 
                 .parent {
-                    display: none;
+                    // Keep the parent destination reachable inside its dropdown.
+                    display: inline-block;
                 }
 
                 a {
@@ -517,12 +518,15 @@ header nav .navigation {
 
 /* Header search form */
 #search-container {
+    // Let navigation beneath the empty search container receive pointer events.
+    pointer-events: none;
     width: 25rem;
     max-width: calc(100vw - 2rem);
     min-height: 3.5rem;
     right: 15px;
 
     #search-form {
+        pointer-events: auto;
         position: absolute;
         top: 0;
         right: 0;
@@ -570,6 +574,8 @@ header nav .navigation {
         }
 
         &.closed {
+            // The collapsed form must not intercept taps on navigation below it.
+            pointer-events: none;
             width: 0;
             min-height: 0;
             padding: 0;
@@ -655,6 +661,7 @@ header nav .navigation {
         }
 
         &.search-toggle {
+            pointer-events: auto;
             @include maobjects_button;
             position: absolute;
             top: 0.425rem;

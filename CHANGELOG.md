@@ -11,6 +11,10 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
+- Fixed the navigation child-page setting to honor unchecked values and keep
+  parent pages reachable when child menus are disabled or have no visible links.
+  Parent-page links are also visible within enabled dropdowns.
+  The collapsed header search form no longer intercepts submenu taps.
 - Fixed item and collection browse dropdowns to reflect Omeka's effective sort
   direction, including defaults supplied by controllers or plugins.
 - Fixed the alternative quick-search action on nested pages and in subdirectory

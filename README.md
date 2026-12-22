@@ -68,7 +68,7 @@ These options apply to the header of the theme, including the quick search bar i
 | Use Advanced Site-wide Search | Enables Omeka’s advanced search form so users can search across record types and choose boolean operators. |
 | Replace quick search bar with link to items/search | Searches items directly and displays results on the item browse page, including when submitted from nested pages. |
 | Do not provide quick search bar | Completely hides the quick search bar from the header. |
-| Show Top Navigation Child Pages | Shows child pages as dropdowns under the top navigation items; when unchecked, only top-level pages are shown. |
+| Show Top Navigation Child Pages | Shows visible child pages as dropdowns under the top navigation items; when unchecked, top-level links lead directly to their pages. Parents without visible child links remain reachable. |
 
 > [!NOTE]
 > In the current state of the theme, some header options have no effect anymore and will be reviewed in future updates.
