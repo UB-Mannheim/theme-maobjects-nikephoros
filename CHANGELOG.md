@@ -10,7 +10,19 @@ Version Strings to change before release:
 
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
-## v3.2 — 2026-12-22
+## Nikephoros v1.4 — 2026-12-22
+- Integrated the MAObjects 3.2 improvements listed below
+- Fixed the mobile keyword filter: the input uses the available width and its
+  status wraps below it without squeezing the field or overflowing the content.
+- Fixed the results-page search layout: the input and submit button remain
+  usable on mobile, with the Advanced Search link on a separate row.
+- Fixed Advanced Search on mobile and tablet widths: labels appear above their
+  fields, radio options wrap, metadata selectors and year inputs fit the available
+  width, and search tips follow the form. The desktop layout is preserved.
+- Deploy the companion Matomo plugin update when using the new tracking-consent
+  integration; see the MAObjects 3.2 notes below.
+
+## MAObjects v3.2 — 2026-12-22
 - Added translation support for search controls, tag-filter status messages with
   locale-aware plural forms, and theme configuration buttons. Strings without a
   catalog translation fall back to English.
