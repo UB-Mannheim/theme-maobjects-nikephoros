@@ -40,9 +40,9 @@
     form.classList.add('maobjects-configuration');
 
     const controls = element('div', 'maobjects-config-controls');
-    ['Expand all', 'Collapse all'].forEach((label, index) => {
-        const button = element('button', '', label);
-        button.type = 'button';
+    ['maobjects_configuration_expand', 'maobjects_configuration_collapse'].forEach((id, index) => {
+        const button = form.querySelector('#' + id);
+        button.style.removeProperty('display');
         button.addEventListener('click', () => {
             sections.forEach(section => { section.open = index === 0; });
         });
