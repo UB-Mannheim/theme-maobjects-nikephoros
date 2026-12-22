@@ -11,6 +11,8 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
+- Added explanatory empty item results with links to clear active searches and
+  filters or revise the search, plus a separate unfiltered empty-browse message.
 - Validated metadata link destinations and escaped URL/Link display output,
   primary-image links, and document titles while preserving existing entities.
 - Added collapsible theme configuration categories to compact the admin form.
