@@ -14,7 +14,8 @@
     <?php endif; ?>
     <?php
     if (isset($title)) {
-        $titleParts[] = strip_formatting($title);
+        // Titles may contain rich markup or already-escaped metadata.
+        $titleParts[] = htmlspecialchars(strip_formatting($title), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
     }
     $titleParts[] = option('site_title');
     ?>

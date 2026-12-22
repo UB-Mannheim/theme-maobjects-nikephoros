@@ -8,10 +8,15 @@ add_filter('matomo_require_consent', function () { return true; });
 add_filter(array('Display', 'Item', 'Item Type Metadata', 'URL'), 'make_url_link');
 add_filter(array('Display', 'Item', 'Item Type Metadata', 'Link'), 'make_url_link');
 
-function make_url_link($url)
+function make_url_link($url, $args = array())
 {
-    if(empty($url)) {
-        return;
-    }
-    return '<a href="'.$url.'" target="_blank">'.$url.'</a>';
+    // Plain metadata arrives escaped (with line breaks); prefer its original text.
+    $elementText = isset($args['element_text']) ? $args['element_text'] : null;
+    $text = $elementText && !$elementText->isHtml() ? $elementText->getText()
+        : html_entity_decode((string) $url, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $href = maobjects_metadata_link_url($text);
+    $label = html_escape($text);
+
+    return $href === '' ? $label : '<a href="' . html_escape($href)
+        . '" target="_blank" rel="noopener noreferrer">' . $label . '</a>';
 }

@@ -31,8 +31,9 @@ echo head(array('title' => metadata('item', array('Dublin Core', 'Title')), 'bod
         } elseif ($itemFiles && !$useLightgallery && $mediaOnlyPrimary) {
             $image = item_image(get_theme_option('media_image_size') ?: 'thumbnail', array(), 0, $item);
             $url = metadata('item', array('Item Type Metadata', 'URL'), array('no_filter' => true));
-            // If a URL exists in the metadata, link the image to that URL:
-            echo ($mediaLinkToUrl && $url) ? '<a class="cover" target="_blank" href="' . $url . '">' . $image . '</a>' : $image;
+            $url = maobjects_metadata_link_url(html_entity_decode((string) $url, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            // Link primary media only to a supported destination, escaped at output.
+            echo ($mediaLinkToUrl && $url) ? '<a class="cover" target="_blank" rel="noopener noreferrer" href="' . html_escape($url) . '">' . $image . '</a>' : $image;
         // Display files using lightgallery:
         } elseif ($itemFiles && $useLightgallery) {
             echo $mediaOnlyPrimary ? lightGallery(array_splice($itemFiles, 0, 1)) : lightGallery($itemFiles);

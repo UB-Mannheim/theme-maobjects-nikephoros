@@ -3,6 +3,10 @@
 Shows some examples of appearance options that can be configured in the Omeka theme. For all options, take a look at the [themes README](../README.md) file.
 
 ## Item Page Settings
+
+### Option: Link media to URL
+When **Show only primary media** is enabled and **Use lightgallery** is disabled, this option links the primary image to the item's URL metadata. (URLs containing spaces must encode them as `%20`.)
+
 ### Option: Layout
 Selects the item page layout: vertical (media above/below metadata) or horizontal (media and metadata side by side, with media on left or right).
 

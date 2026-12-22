@@ -11,6 +11,8 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
+- Validated metadata link destinations and escaped URL/Link display output,
+  primary-image links, and document titles while preserving existing entities.
 - Added collapsible theme configuration categories to compact the admin form.
 - Fixed smaller styling issues.
 - Restored the uploaded header banner, alternative text, maximum desktop/mobile

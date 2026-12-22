@@ -74,6 +74,35 @@ function maobjects_theme_upload_url($optionName) {
 }
 
 /**
+ * Return a trimmed metadata link destination, or an empty string if unsupported.
+ * Accept relative references and common web, download, email, and phone schemes.
+ * The caller must pass raw text and escape the returned URL for HTML output.
+ */
+function maobjects_metadata_link_url($value) {
+    $href = trim((string) $value);
+    // Browsers can normalize control characters and backslashes in URL schemes.
+    if ($href === '' || preg_match('/[\x00-\x20\x7f<>\\\\]/', $href)) {
+        return '';
+    }
+
+    $parts = parse_url($href);
+    if ($parts === false) {
+        return '';
+    }
+    $scheme = isset($parts['scheme']) ? strtolower($parts['scheme']) : '';
+    if ($scheme === '') {
+        return $href;
+    }
+    if (in_array($scheme, array('http', 'https', 'ftp'), true)) {
+        return !empty($parts['host']) ? $href : '';
+    }
+    if (in_array($scheme, array('mailto', 'tel'), true)) {
+        return !empty($parts['path']) ? $href : '';
+    }
+    return '';
+}
+
+/**
  * Render Omeka browse sort links as select dropdowns.
  *
  * The helper reuses browse_sort_links() as its source for sort fields, then
