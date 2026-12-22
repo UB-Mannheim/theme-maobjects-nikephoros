@@ -1,6 +1,6 @@
 <?php
-    ($bodyBgColor = get_theme_option('body_bg_color')) || ($buttonBgColor = "#FFFFFF");
-    ($borderColor = get_theme_option('border_color')) || ($buttonBgColor = "#DEDEDE");
+    $bodyBgColor = get_theme_option('body_bg_color') ?: '#FFFFFF';
+    $borderColor = get_theme_option('border_color') ?: '#DEDEDE';
     ($linkColor = get_theme_option('link_color')) || ($linkColor = "#C72E2E");
     // Only emit non-negative CSS lengths; empty/invalid mobile values inherit
     // the desktop limit. Treat the previously supported "auto" as no limit.
@@ -235,9 +235,9 @@
     }
     <?php endif; ?>
 
-    /* Hide Item Metadata Title */
+    /* Scope the item option so it cannot hide collection metadata titles. */
     <?php if ($hide_item_metadata_title == '1') : ?>
-    #dublin-core-title {
+    .items.show #dublin-core-title {
         display: none;
     }
     <?php endif; ?>

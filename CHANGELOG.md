@@ -11,6 +11,7 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
+- Fixed smaller styling issues.
 - Restored the uploaded header banner, alternative text, maximum desktop/mobile
   heights, crop positioning, and homepage visibility, including custom homepages.
   Existing saved header-image settings are now applied.

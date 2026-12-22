@@ -56,20 +56,46 @@ a:focus {
     border-top: none;
 }
 
-.pagination-nav ul.pagination li.page-input {
-    form label {
-        display: inline-flex;
+.pagination-nav ul.pagination {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
 
+    &::before,
+    &::after {
+        content: none;
+    }
+
+    li {
+        display: block;
+        margin: 0;
+    }
+
+    // Align the page label, input, total, and links without relative offsets.
+    .page-input form,
+    .page-input label {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        margin: 0;
+    }
+
+    .page-input {
         input[type=text] {
-            margin-left: 7px;
-            margin-right: 7px;
+            margin: 0;
             font-size: 16px;
-            height: auto;
             line-height: normal;
-            position: relative;
-            top: -4px;
             width: 50px;
         }
+    }
+
+    // Keep the field and navigation links at the same outer height.
+    input[type=text],
+    .pagination_previous a,
+    .pagination_next a {
+        box-sizing: border-box;
+        height: 2.25rem;
     }
 }
 
@@ -108,9 +134,6 @@ header nav .navigation {
     /* Uni-Button simulieren */
     li.pagination_previous,
     li.pagination_next {
-        position: relative;
-        top: -3px;
-
         a {
             @include maobjects_button;
         }
@@ -1137,6 +1160,10 @@ body footer.uma-footer {
     }
 }
 
+body.collections.browse #sort-links {
+    margin-bottom: .75rem;
+}
+
 @media screen and (max-width: 40em) {
     #sort-links {
         display: inline-flex;
@@ -1158,11 +1185,33 @@ body footer.uma-footer {
     #facets-body {
         border: 2px solid $uni-blau;
         border-radius: .5rem;
+
+        // Keep a few facets together and wrap larger sets into consistent columns.
+        > form {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+            gap: 1.5rem;
+            align-items: start;
+
+            > .facets-container-horizontal {
+                min-width: 0;
+                max-width: none;
+                margin: 0;
+                overflow-wrap: anywhere;
+            }
+        }
     }
 
     button#facets-title {
         color: unset;
         width: unset;
+        // Reserve the hover border so the toggle does not resize or shift content.
+        border: 0.1875rem solid transparent;
+
+        &:hover,
+        &:focus-visible {
+            border-color: $uni-blau-hell;
+        }
     }
 }
 

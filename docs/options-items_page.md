@@ -17,7 +17,8 @@ Example:
 
 
 ### Option: Hide Dublin Core Title Entry
-Hides the “Dublin Core: Title” element in the metadata list (useful to avoid duplicating the page heading).
+Hides the “Dublin Core: Title” element in the metadata list (useful to avoid duplicating the page heading). Affects item pages only.
+
 Example:
 
 ![Hide Dublin Core Title Entry Example](assets/ex-items-hide_dublincore.png)

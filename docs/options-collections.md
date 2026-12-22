@@ -15,3 +15,6 @@ Choose whether the sort controls on collection browse pages are shown as a **Dro
 The dropdown reflects Omeka's active sort field and direction, including default
 sorting. Changing the field keeps the active direction; changing either control
 preserves active browse filters.
+
+### Option: Hide Dublin Core Title Entry
+Hides the “Dublin Core: Title” element in collection metadata. Affects collection pages only.

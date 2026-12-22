@@ -14,7 +14,7 @@ $totalItems = metadata('collection', 'total_items');
 <style>
     /* Hide metadata entry if option is set */
     <?php if(get_theme_option('hide_collection_metadata_title')) : ?>
-        #dublin-core-title {
+        .collections.show #dublin-core-title {
             display: none;
         }
     <?php endif; ?>

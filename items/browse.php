@@ -58,6 +58,8 @@ $sortStyle = get_theme_option('browse_item_sort_style');
                         <?php endif; ?>
                     </span>
                 </div>
+                <?php // Keep plugin-provided item content available in both browse layouts. ?>
+                <?php fire_plugin_hook('public_items_browse_each', array('view' => $this, 'item' => $item)); ?>
             </div>
         <?php else: ?>
             <div class="item hentry" >
