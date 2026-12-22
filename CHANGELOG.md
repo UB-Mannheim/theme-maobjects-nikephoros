@@ -10,7 +10,10 @@ Version Strings to change before release:
 
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
-## New
+## v3.2 — 2026-12-22
+- Added translation support for search controls, tag-filter status messages with
+  locale-aware plural forms, and theme configuration buttons. Strings without a
+  catalog translation fall back to English.
 - Preserved the complete file list when showing primary media in lightGallery,
   keeping unsupported primary files available in the Other Files links.
 - Added explanatory empty item results with links to clear active searches and
