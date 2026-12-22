@@ -1,6 +1,51 @@
 // Overwrite original (plugins/AvantSearch/views/public/css/avantsearch.css) search results page styling:
 
 /* SEARCH RESULTS */
+// Keep the results-page controls from competing for the input's width.
+#simple-search {
+    .advanced-search-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: .75rem;
+        padding: 0;
+    }
+
+    input[type=search] {
+        min-width: 0;
+        width: 100%;
+        min-height: 2.75rem;
+        margin: 0;
+    }
+
+    #submit_search {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        margin: 0;
+        padding: .5rem;
+    }
+
+    #advanced-search-link {
+        margin: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media screen and (max-width: 40em) {
+    #simple-search {
+        .advanced-search-form {
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+
+        #advanced-search-link {
+            grid-column: 1 / -1;
+            justify-self: start;
+            justify-content: flex-start;
+        }
+    }
+}
+
 // Overwrite missing navigation & selector button symbols:
 #search-selectors button::after {
     content: '\2BC6'; // ⯆
@@ -150,5 +195,97 @@
 
     .avantsearch-year-range {
         display: flex;
+    }
+}
+
+@media screen and (max-width: 56em) {
+    // Keep intrinsic field widths from widening the grid; put tips after the form.
+    #avantsearch-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #avantsearch-primary {
+        min-width: 0;
+        margin-left: 0;
+
+        #search-button {
+            float: none;
+            display: flex;
+            justify-content: flex-end;
+
+            input {
+                min-height: 2.75rem;
+                max-width: 100%;
+                white-space: normal;
+            }
+        }
+
+        .search-form-section {
+            float: none;
+            display: flow-root;
+
+            .avantsearch-label-column,
+            .avantsearch-option-column {
+                float: none;
+                width: 100%;
+                min-width: 0;
+            }
+
+            .avantsearch-label-column br {
+                display: none;
+            }
+
+            .search-field {
+                flex-direction: column;
+
+                + .search-field {
+                    margin-top: .75rem;
+                }
+
+                .search-radio-buttons {
+                    flex-wrap: wrap;
+                    gap: .5rem 1rem;
+
+                    label {
+                        margin-right: 0;
+                    }
+                }
+            }
+
+            .search-entry select {
+                width: 100%;
+                min-width: 0;
+
+                &.advanced-search-joiner {
+                    width: 100%;
+                }
+            }
+        }
+
+        .avantsearch-year-range {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: .5rem;
+
+            label {
+                margin: 0;
+            }
+
+            input {
+                min-width: 0;
+            }
+        }
+    }
+
+    #avantsearch-secondary {
+        grid-column: 1;
+        min-width: 0;
+        padding: 1rem 0;
+
+        .search-help {
+            max-width: 100%;
+            margin-right: 0;
+        }
     }
 }

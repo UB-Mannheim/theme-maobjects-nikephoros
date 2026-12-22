@@ -362,10 +362,13 @@ ul {
 .tags-page-search {
     padding: 1rem 2rem 1rem 2rem;
     display: flex;
-    gap: 16rem;
+    // Let the status wrap below the field before it can squeeze the input.
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 2rem;
 
     .tags-page-search-form {
-        width: 60%;
+        min-width: 0;
         flex: 1 1 24rem;
         margin-bottom: 0;
 
@@ -382,6 +385,24 @@ ul {
             &::placeholder {
                 color: rgba($uni-blau, 0.7);
             }
+        }
+    }
+
+    .tags-page-search-status {
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media screen and (max-width: 40em) {
+    .tags-page-search {
+        padding-inline: 0;
+        flex-direction: column;
+        align-items: stretch;
+
+        .tags-page-search-form {
+            flex-basis: auto;
         }
     }
 }

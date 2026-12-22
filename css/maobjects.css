@@ -759,10 +759,12 @@ body {
   .tags-page-search {
     padding: 1rem 2rem 1rem 2rem;
     display: flex;
-    gap: 16rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
   }
   .tags-page-search .tags-page-search-form {
-    width: 60%;
+    min-width: 0;
     flex: 1 1 24rem;
     margin-bottom: 0;
   }
@@ -778,6 +780,21 @@ body {
   }
   .tags-page-search .tags-page-search-form input[type=search]::placeholder {
     color: rgba(0, 50, 93, 0.7);
+  }
+  .tags-page-search .tags-page-search-status {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media screen and (max-width: 40em) {
+  .tags-page-search {
+    padding-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tags-page-search .tags-page-search-form {
+    flex-basis: auto;
   }
 }
 @media screen {
@@ -1748,6 +1765,42 @@ body footer.uma-footer .social-icons {
   }
 }
 @media screen {
+  #simple-search .advanced-search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0;
+  }
+  #simple-search input[type=search] {
+    min-width: 0;
+    width: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+  }
+  #simple-search #submit_search {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.5rem;
+  }
+  #simple-search #advanced-search-link {
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media screen and (max-width: 40em) {
+  #simple-search .advanced-search-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #simple-search #advanced-search-link {
+    grid-column: 1/-1;
+    justify-self: start;
+    justify-content: flex-start;
+  }
+}
+@media screen {
   #search-selectors button::after {
     content: "⯆";
   }
@@ -1882,5 +1935,80 @@ body footer.uma-footer .social-icons {
   }
   #avantsearch-primary .avantsearch-year-range {
     display: flex;
+  }
+}
+@media screen and (max-width: 56em) {
+  #avantsearch-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #avantsearch-primary {
+    min-width: 0;
+    margin-left: 0;
+  }
+  #avantsearch-primary #search-button {
+    float: none;
+    display: flex;
+    justify-content: flex-end;
+  }
+  #avantsearch-primary #search-button input {
+    min-height: 2.75rem;
+    max-width: 100%;
+    white-space: normal;
+  }
+  #avantsearch-primary .search-form-section {
+    float: none;
+    display: flow-root;
+  }
+  #avantsearch-primary .search-form-section .avantsearch-label-column,
+#avantsearch-primary .search-form-section .avantsearch-option-column {
+    float: none;
+    width: 100%;
+    min-width: 0;
+  }
+  #avantsearch-primary .search-form-section .avantsearch-label-column br {
+    display: none;
+  }
+  #avantsearch-primary .search-form-section .search-field {
+    flex-direction: column;
+  }
+  #avantsearch-primary .search-form-section .search-field + .search-field {
+    margin-top: 0.75rem;
+  }
+  #avantsearch-primary .search-form-section .search-field .search-radio-buttons {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  #avantsearch-primary .search-form-section .search-field .search-radio-buttons label {
+    margin-right: 0;
+  }
+  #avantsearch-primary .search-form-section .search-entry select {
+    width: 100%;
+    min-width: 0;
+  }
+  #avantsearch-primary .search-form-section .search-entry select.advanced-search-joiner {
+    width: 100%;
+  }
+  #avantsearch-primary .avantsearch-year-range {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+  }
+  #avantsearch-primary .avantsearch-year-range label {
+    margin: 0;
+  }
+  #avantsearch-primary .avantsearch-year-range input {
+    min-width: 0;
+  }
+
+  #avantsearch-secondary {
+    grid-column: 1;
+    min-width: 0;
+    padding: 1rem 0;
+  }
+  #avantsearch-secondary .search-help {
+    max-width: 100%;
+    margin-right: 0;
   }
 }
