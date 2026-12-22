@@ -11,6 +11,8 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
+- Preserved the complete file list when showing primary media in lightGallery,
+  keeping unsupported primary files available in the Other Files links.
 - Added explanatory empty item results with links to clear active searches and
   filters or revise the search, plus a separate unfiltered empty-browse message.
 - Validated metadata link destinations and escaped URL/Link display output,

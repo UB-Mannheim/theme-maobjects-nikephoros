@@ -117,7 +117,7 @@ These options apply to the item (show) page. This is the item detail view of one
 |-----------------|---------------------|
 | Layout | Selects the item page layout: vertical (media above/below metadata) or horizontal (media and metadata side by side, with media on left or right). |
 | Content Ratio | For horizontal layouts, percentage width of the primary (media) column; the metadata column uses the remaining width. |
-| Show only primary media | Shows only the primary media file on the item page and hides all other attached files. |
+| Show only primary media | Limits the media viewer to the first attached file. Unsupported files remain available under Other Files when Non-Image Media is enabled. |
 | Link media to URL | Links primary media to a supported URL set in the item metadata (only applies if "Show only primary media" is enabled and "Use lightgallery" is disabled). Unsupported destinations leave the image unlinked. |
 | Media Image Size | Selects the image size to use for media thumbnails on item pages. |
 | Media Image Max Height | Sets a maximum height for media thumbnails on item pages. |

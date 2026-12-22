@@ -4,6 +4,9 @@ Shows some examples of appearance options that can be configured in the Omeka th
 
 ## Item Page Settings
 
+### Option: Show only primary media
+Limits the media viewer to the first attached file. With **Non-Image Media** enabled, files unsupported by lightGallery remain listed under **Other Files**, including an unsupported primary file.
+
 ### Option: Link media to URL
 When **Show only primary media** is enabled and **Use lightgallery** is disabled, this option links the primary image to the item's URL metadata. (URLs containing spaces must encode them as `%20`.)
 

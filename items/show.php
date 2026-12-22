@@ -36,7 +36,8 @@ echo head(array('title' => metadata('item', array('Dublin Core', 'Title')), 'bod
             echo ($mediaLinkToUrl && $url) ? '<a class="cover" target="_blank" rel="noopener noreferrer" href="' . html_escape($url) . '">' . $image . '</a>' : $image;
         // Display files using lightgallery:
         } elseif ($itemFiles && $useLightgallery) {
-            echo $mediaOnlyPrimary ? lightGallery(array_splice($itemFiles, 0, 1)) : lightGallery($itemFiles);
+            // Keep the full list intact for unsupported-file download links below.
+            echo $mediaOnlyPrimary ? lightGallery(array_slice($itemFiles, 0, 1)) : lightGallery($itemFiles);
         }
         ?>
     </div>
