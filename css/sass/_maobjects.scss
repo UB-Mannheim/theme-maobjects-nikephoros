@@ -218,6 +218,21 @@ body {
     padding-bottom: 12px;
 }
 
+/* Banner overrides; keep the upstream screen and mobile rules unchanged. */
+#header-image {
+    display: block;
+    width: 100%;
+    // Keep the banner above the content in the page's flex layout on mobile.
+    order: 0;
+
+    img {
+        display: block;
+        height: auto;
+        // A height limit crops the image without distorting its proportions.
+        object-fit: cover;
+    }
+}
+
 // Indent lists:
 #content ul, #content ol {
     margin-left: 2.5rem;

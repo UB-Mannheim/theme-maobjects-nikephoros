@@ -32,6 +32,10 @@ styles, and note changes that may also be useful to the Nikephoros theme.
 - Edit Sass sources for stylesheet changes, then run `npm install` if needed
   and `npx gulp css`. Include the corresponding compiled CSS in the change.
   Use `npx gulp css:watch` while working on styles.
+- Keep theme-specific style changes in `css/sass/_maobjects.scss` where possible,
+  using overrides to preserve upstream styles in files such as `_screen.scss`
+  and `_mobile.scss`. Edit those upstream files only when an override is not
+  practical.
 - Check changed PHP files with `php -l <FILE>`. The `npm test` entry is a
   placeholder, not an automated test suite.
 - Verify affected pages and theme settings in Omeka Classic. For layout or

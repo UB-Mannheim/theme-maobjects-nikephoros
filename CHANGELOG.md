@@ -11,6 +11,9 @@ Version Strings to change before release:
 Placeholder for commit: [xxxxxxx](https://github.com/UB-Mannheim/theme-maobjects/commit/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx))
  -->
 ## New
+- Restored the uploaded header banner, alternative text, maximum desktop/mobile
+  heights, crop positioning, and homepage visibility, including custom homepages.
+  Existing saved header-image settings are now applied.
 - Fixed the navigation child-page setting to honor unchecked values and keep
   parent pages reachable when child menus are disabled or have no visible links.
   Parent-page links are also visible within enabled dropdowns.

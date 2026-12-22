@@ -89,6 +89,18 @@
             </div>
         </header>
 
+        <?php
+        // Check the route as well as the homepage flag for custom homepages.
+        $headerImageUrl = maobjects_theme_upload_url('header_image');
+        $showHeaderImage = (bool) get_theme_option('header_everywhere')
+            || !maobjects_is_home_page(!empty($is_home_page));
+        ?>
+        <?php if ($headerImageUrl !== '' && $showHeaderImage): ?>
+            <div id="header-image">
+                <img src="<?php echo html_escape($headerImageUrl); ?>" alt="<?php echo html_escape((string) get_theme_option('header_image_alt')); ?>">
+            </div>
+        <?php endif; ?>
+
         <article id="content" role="main">
 
             <?php fire_plugin_hook('public_content_top', array('view'=>$this)); ?>

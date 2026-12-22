@@ -568,6 +568,8 @@ input[type=reset]:focus-visible {
     text-align: center;
   }
 
+  /* Banner overrides; keep the upstream screen and mobile rules unchanged. */
+
   /*** Page specific styles ***/
   /* Item browse page */
 
@@ -646,6 +648,18 @@ body {
   #site-title.uma-header-left {
     padding-top: 12px;
     padding-bottom: 12px;
+  }
+}
+@media screen {
+  #header-image {
+    display: block;
+    width: 100%;
+    order: 0;
+  }
+  #header-image img {
+    display: block;
+    height: auto;
+    object-fit: cover;
   }
 }
 @media screen {

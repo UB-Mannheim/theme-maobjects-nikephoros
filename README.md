@@ -60,18 +60,15 @@ These options apply to the header of the theme, including the quick search bar i
 | Logo Text | Optional text shown together with the logo (e.g. subtitle or project name). |
 | Logo Text Position | Controls whether the logo text is shown below or beside the logo. |
 | Header Image | Image displayed below the header bar (e.g. banner image). |
-| Header Image Height | Maximum height for the header image (CSS length value such as `300px`, `15rem`, etc.). |
-| Header Image Height For Mobile Devices | Maximum height for the header image on smaller screens. |
-| Header Image Position | Vertical alignment of the header image within its container (top, center or bottom). |
+| Header Image Height | Maximum height, such as `300px` or `15rem`; taller images are cropped without distortion. Leave blank for no limit. |
+| Header Image Height For Mobile Devices | Maximum height at widths up to 640px. Leave blank to use the desktop limit. |
+| Header Image Position | Part of a cropped image to keep visible (top, center or bottom). |
 | Alt Text for Header Image | Alternative text for the header image to improve accessibility and screen-reader support. |
-| Show Header Image On Homepage | Shows the header image on the homepage as well as on other pages. |
+| Show Header Image On Homepage | Shows the header image on the default or a custom homepage as well as on other pages; unchecked by default. |
 | Use Advanced Site-wide Search | Enables Omeka’s advanced search form so users can search across record types and choose boolean operators. |
 | Replace quick search bar with link to items/search | Searches items directly and displays results on the item browse page, including when submitted from nested pages. |
 | Do not provide quick search bar | Completely hides the quick search bar from the header. |
 | Show Top Navigation Child Pages | Shows visible child pages as dropdowns under the top navigation items; when unchecked, top-level links lead directly to their pages. Parents without visible child links remain reachable. |
-
-> [!NOTE]
-> In the current state of the theme, some header options have no effect anymore and will be reviewed in future updates.
 
 ### [Footer][footer]
 These options apply to the footer of the theme.
